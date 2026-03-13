@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Todo Manager App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <div class="blur-blob blob-one"></div>
+  <div class="blur-blob blob-two"></div>
+  <header class="top-bar glass">
+    <div>
+      <p class="eyebrow">Todo Manager</p>
+      <h1>Graceful productivity</h1>
+      <p class="subtitle">Curate your personal task garden with ease.</p>
+    </div>
+    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+  </header>
+
+  <main class="dashboard-grid">
+    <section class="panel add-panel glass">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">New Todo</p>
+          <h2>Bloom a fresh idea</h2>
+        </div>
+      </div>
+      <form id="todoForm" class="form rich">
+        <input id="todoTitle" name="title" type="text" placeholder="Title your moment" required>
+        <textarea id="todoDescription" name="description" rows="4" placeholder="Describe the intention"></textarea>
+        <button type="submit" class="btn btn-gradient">Save Todo</button>
+        <p class="status" id="todoStatus"></p>
+      </form>
+    </section>
+
+    <section class="panel list-panel glass">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Your Todos</p>
+          <h2>Today's intentions</h2>
+        </div>
+      </div>
+      <ul id="todoList" class="todo-list card-stack"></ul>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card glass">
+      <button type="button" class="modal-close" id="editCloseBtn" aria-label="Close edit modal">×</button>
+      <p class="eyebrow">Refine Todo</p>
+      <h2 id="editModalTitle">Edit Todo</h2>
+      <p class="modal-lead">Polish the details before saving your refreshed intention.</p>
+      <form id="editTodoForm" class="form modal-form">
+        <label for="editTitle">Title</label>
+        <input id="editTitle" name="title" type="text" placeholder="Update title" required>
+
+        <label for="editDescription">Description</label>
+        <textarea id="editDescription" name="description" rows="4" placeholder="Update description"></textarea>
+
+        <p class="status" id="editStatus"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-muted" id="editCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-gradient">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card glass">
+      <button type="button" class="modal-close" id="deleteCloseBtn" aria-label="Close delete modal">×</button>
+      <p class="eyebrow">Careful action</p>
+      <h2 id="deleteModalTitle">Delete Todo</h2>
+      <p class="modal-lead">Are you sure you want to delete this task?</p>
+      <p class="status" id="deleteStatus"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-muted" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Todo Manager App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="petal petal-one"></div>
+  <div class="petal petal-two"></div>
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="brand">
+        <span class="brand-badge">TM</span>
+        <div>
+          <p class="eyebrow">Welcome back</p>
+          <h1>Sign back in</h1>
+        </div>
+      </div>
+      <p class="lead">Slip into your curated list and keep the momentum going.</p>
+
+      <form id="loginForm" class="form">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" placeholder="name@email.com" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Your password" required>
+
+        <button type="submit" class="btn btn-gradient btn-large">Log in</button>
+        <p class="status" id="loginStatus"></p>
+      </form>
+      <p class="helper">
+        Need an account?
+        <a href="register.html">Create one</a>
+      </p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
